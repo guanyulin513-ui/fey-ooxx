@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>圈圈叉叉</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <div class="game-shell">
+      <h1 class="title">圈圈叉叉</h1>
+
+      <section class="panel controls">
+        <div class="control-group">
+          <label for="modeSelect">模式</label>
+          <select id="modeSelect">
+            <option value="cpu">玩家 vs CPU</option>
+            <option value="pvp">雙人對戰</option>
+          </select>
+        </div>
+
+        <div class="control-group cpu-only">
+          <label for="playerSymbolSelect">玩家棋子</label>
+          <select id="playerSymbolSelect">
+            <option value="O">圈圈（O）</option>
+            <option value="X">叉叉（X）</option>
+          </select>
+        </div>
+
+        <div class="control-group cpu-only">
+          <label for="difficultySelect">CPU 等級</label>
+          <select id="difficultySelect">
+            <option value="easy">Lv.1 簡單</option>
+            <option value="normal">Lv.2 普通</option>
+            <option value="hard">Lv.3 困難</option>
+            <option value="expert">Lv.4 專家</option>
+          </select>
+        </div>
+
+        <div class="control-group">
+          <label for="soundToggle">音效</label>
+          <select id="soundToggle">
+            <option value="on">開啟</option>
+            <option value="off">關閉</option>
+          </select>
+        </div>
+
+        <button id="startBtn" class="btn primary">開始新對局</button>
+        <button id="restartBtn" class="btn">重新開始本局</button>
+      </section>
+
+      <section class="panel info-panel">
+        <div id="statusText" class="status-text">請先開始新對局</div>
+        <div id="subStatusText" class="sub-status-text"></div>
+      </section>
+
+      <section class="panel score-panel">
+        <div class="score-card">
+          <div class="score-label">玩家 1 / 玩家</div>
+          <div id="scoreLeft" class="score-value">0</div>
+        </div>
+        <div class="score-card">
+          <div class="score-label">平手</div>
+          <div id="scoreDraw" class="score-value">0</div>
+        </div>
+        <div class="score-card">
+          <div class="score-label">玩家 2 / CPU</div>
+          <div id="scoreRight" class="score-value">0</div>
+        </div>
+      </section>
+
+      <section class="panel board-panel">
+        <div id="turnGlow" class="turn-glow"></div>
+        <div id="winLine" class="win-line"></div>
+
+        <div id="board" class="board" aria-label="圈圈叉叉棋盤" role="grid">
+          <button class="cell" data-index="0" aria-label="格子 1"></button>
+          <button class="cell" data-index="1" aria-label="格子 2"></button>
+          <button class="cell" data-index="2" aria-label="格子 3"></button>
+          <button class="cell" data-index="3" aria-label="格子 4"></button>
+          <button class="cell" data-index="4" aria-label="格子 5"></button>
+          <button class="cell" data-index="5" aria-label="格子 6"></button>
+          <button class="cell" data-index="6" aria-label="格子 7"></button>
+          <button class="cell" data-index="7" aria-label="格子 8"></button>
+          <button class="cell" data-index="8" aria-label="格子 9"></button>
+        </div>
+      </section>
+
+      <section class="panel legend-panel">
+        <div class="legend-item">
+          <span class="legend-symbol o-color">O</span>
+          <span>圈圈</span>
+        </div>
+        <div class="legend-item">
+          <span class="legend-symbol x-color">X</span>
+          <span>叉叉</span>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
